@@ -1,0 +1,27 @@
+{"t":"Ch1. Simple linear regression","c":[
+ {"t":"1. Model","c":[
+   {"t":"$Y_i=\\beta_0+\\beta_1x_i+\\varepsilon_i$"},
+   {"t":"① Data","c":[{"t":"$Y_i$ : random"},{"t":"$x_i$ : fixed"}]},
+   {"t":"② Parameters","c":[{"t":"$\\beta_0,\\beta_1,\\sigma^2$"}]},
+   {"t":"** 등분산성"}]},
+ {"t":"2. Least square estimation","c":[
+   {"t":"$Q(\\beta_0,\\beta_1)$ minimize"},
+   {"t":"normal equation"},
+   {"t":"$\\hat\\beta_1=S_{xy}/S_{xx}$"},
+   {"t":"$\\hat\\beta_0=\\bar Y-\\hat\\beta_1\\bar x$"},
+   {"t":"잔차 성질 ①②③"}]},
+ {"t":"3. Basic properties of LSE","c":[
+   {"t":"① $E(\\hat\\beta_1)$, $\\mathrm{Var}(\\hat\\beta_1)$"},
+   {"t":"② $E(\\hat\\beta_0)$, $\\mathrm{Var}(\\hat\\beta_0)$"},
+   {"t":"③ $\\mathrm{Cov}(\\hat\\beta_0,\\hat\\beta_1)$"},
+   {"t":"cf) 합 공식"}]},
+ {"t":"4. Gauss–Markov theorem","c":[
+   {"t":"** BLUE"},
+   {"t":"① linear"},
+   {"t":"② unbiased"},
+   {"t":"③ bestness","c":[{"t":"(i) $\\hat\\beta_1$"},{"t":"(ii) $\\hat\\beta_0$"}]}]},
+ {"t":"5. Estimation of $\\sigma^2$","c":[
+   {"t":"$\\hat\\sigma^2=SSE/(n-2)$"},
+   {"t":"why $n-2$?"},
+   {"t":"pf) $E(\\hat\\sigma^2)=\\sigma^2$"}]}
+]}
