@@ -67,9 +67,14 @@
 
 As-Is 분석으로 초안을 만든 뒤, 테스트 노트를 생성해 태블릿에서 확인하고 피드백을 반영하는 과정을 반복했습니다.
 
+<img src="images/flow/skill-making-process.png" width="360" alt="스킬 제작 과정 플로우차트">
+
+<details>
+<summary>Mermaid 원본</summary>
+
 ```mermaid
 flowchart TD
-    A["As-Is 노트 3종<br/>SQLD · ADsP · 수리통계 손필기"] --> B["스타일 분석<br/>위계 · 라벨 구조 · 기호 · 밀도"]
+    A["As-Is 노트 3종<br/>SQLD · ADsP · 수리통계"] --> B["스타일 분석<br/>위계 · 라벨 구조 · 기호 · 밀도"]
     B --> C["레이아웃 초안<br/>암기형 / 유도형"]
     C --> D["용도 확정<br/>태블릿 회독용"]
     D --> E["Ch1 테스트 노트 생성<br/>A4 세로 · 가로"]
@@ -78,6 +83,8 @@ flowchart TD
     G --> E
     F -->|"확정"| H["SKILL.md"]
 ```
+
+</details>
 
 | 피드백 | 반영 내용 |
 |---|---|
@@ -96,6 +103,11 @@ flowchart TD
 
 ## 4. 스킬 실행 플로우차트
 
+<img src="images/flow/skill-run-flow.png" width="380" alt="스킬 실행 플로우차트">
+
+<details>
+<summary>Mermaid 원본</summary>
+
 ```mermaid
 flowchart TD
     IN["자료 입력<br/>교안 · 스터디 · 영상 · 코드"] --> Q{"자료 수"}
@@ -113,6 +125,8 @@ flowchart TD
     C -->|"문제 발견"| B
     C -->|"통과"| OUT["PDF 전달"]
 ```
+
+</details>
 
 ---
 
