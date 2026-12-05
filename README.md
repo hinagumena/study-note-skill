@@ -15,7 +15,7 @@
 3. [스킬 제작 과정](#3-스킬-제작-과정)
 4. [스킬 실행 플로우차트](#4-스킬-실행-플로우차트)
 5. [To-Be: 스킬로 만든 노트](#5-to-be-스킬로-만든-노트)
-6. [레포 구조와 사용법](#6-레포-구조와-사용법)
+6. [사용법](#6-사용법)
 7. [로드맵](#7-로드맵)
 
 ---
@@ -178,25 +178,61 @@ flowchart TD
 
 ---
 
-## 6. 레포 구조와 사용법
+## 6. 사용법
 
+### 6-1. 스킬 설치
+
+**Claude 앱 (웹·데스크톱)**
+
+1. [`dist/study-note.zip`](dist/study-note.zip)을 내려받습니다. (`study-note/SKILL.md`가 들어 있는 업로드용 ZIP)
+2. Claude에서 **Customize > Skills**로 이동합니다.
+3. **+** → **Create skill** → **Upload a skill**을 선택하고 ZIP을 업로드합니다.
+
+> 플랜에 따라 Skills 기능과 코드 실행이 켜져 있어야 합니다. Team·Enterprise 플랜은 조직 관리자 설정을 확인하세요.
+
+**Claude Code**
+
+```bash
+mkdir -p ~/.claude/skills
+cp -r skill/study-note ~/.claude/skills/
 ```
-study-note-skill/
-├── skill/SKILL.md                  # 스킬 본체 (Claude가 읽는 규칙)
-├── scripts/build.js                # content.html → PDF 빌드 (KaTeX + Playwright)
-├── examples/ch1-linear-regression/
-│   ├── meta.json                   # 제목 · 과목 · 범위 · 파일명 · 흐름
-│   ├── content.html                # 노트 본문 (수식은 $...$)
-│   ├── map.json                    # 구조도 트리 (선택)
-│   └── output/                     # 생성된 PDF
-└── images/                         # README 캡처 (as-is / to-be)
-```
 
-### 스킬로 사용
+### 6-2. 노트 만들기
 
-`skill/SKILL.md`를 Claude 스킬로 등록합니다. Claude Code에서는 `~/.claude/skills/study-note/SKILL.md`에 두면 됩니다. 이후 교안을 첨부하고 "공부노트로 만들어줘", "가로로", "구조도 넣어줘"와 같이 요청합니다.
+교안(PDF·PPT·이미지·손필기 등)을 첨부하고 아래처럼 요청합니다. 옵션은 한 문장에 섞어서 말해도 됩니다.
 
-### 빌드 스크립트 직접 실행
+| 하고 싶은 것 | 요청 예시 | 기본값 |
+|---|---|---|
+| 기본 생성 | "이 교안 공부노트로 만들어줘" | A4 세로, 모드 자동 판단 |
+| 용지 방향 | "가로로 만들어줘" | 세로 (가로는 2단) |
+| 모드 지정 | "암기형으로", "유도형으로" | 자료를 보고 자동 판단 |
+| 범위 지정 | "3장만", "1–5절까지" | 받은 자료 전체 |
+| 구조도 추가 | "구조도 넣어줘" | 없음 |
+| 처음 배우는 과목 | "처음 배우는 과목이야" | 파란 글씨 보충설명 추가 |
+| 결과 수정 | "글씨 더 작게", "이 부분은 표로", "2절 다시" | – |
+
+**모드 선택 기준**
+
+| 모드 | 어울리는 과목 | 중심 요소 |
+|---|---|---|
+| 암기형 A | SQLD, ADsP 등 자격증·개념 암기 | 라벨 행, 비교표, 핵심 박스 |
+| 유도형 B | 수리통계, 회귀분석 등 이론 | 식 전개, `↳` 주석, `pf)` 증명 |
+
+### 6-3. 결과물
+
+- 파일명: `과목_범위_공부노트_세로.pdf` 또는 `_가로.pdf`
+- PDF 북마크에 소제목이 들어가 있어 필기 앱에서 단원 이동이 가능합니다.
+- 자료의 수식 오기는 수정한 뒤 `<note>`로 원래 표기를 남깁니다.
+
+### 6-4. 태블릿에서 회독하기
+
+1. 굿노트·삼성노트 등 필기 앱으로 PDF를 가져옵니다.
+2. 북마크(목차)로 필요한 단원으로 이동합니다.
+3. 본문은 흑백이므로 회독마다 펜 색을 바꿔 덧쓰면 회차별 메모가 구분됩니다.
+
+### 6-5. 빌드 스크립트 직접 실행 (선택)
+
+스킬 없이 HTML 원고에서 PDF만 만들 때 사용합니다.
 
 ```bash
 npm install
@@ -206,7 +242,26 @@ node scripts/build.js examples/ch1-linear-regression landscape  # 가로만
 MAP=0 node scripts/build.js examples/ch1-linear-regression      # 구조도 제외
 ```
 
-결과는 `<노트 폴더>/output/`에 `{file}_공부노트_세로.pdf` 형식으로 저장됩니다.
+노트 폴더 구성:
+
+| 파일 | 내용 | 필수 |
+|---|---|---|
+| `meta.json` | 제목, 과목, 범위, 파일명, 구조도 아래 흐름 문장 | O |
+| `content.html` | 본문. 수식은 `$...$`, 컴포넌트는 SKILL.md 4장 참고 | O |
+| `map.json` | 구조도 트리 `{ "t": "제목", "c": [ ... ] }` | 선택 |
+
+결과는 `<노트 폴더>/output/`에 저장됩니다.
+
+### 6-6. 레포 구조
+
+```
+study-note-skill/
+├── skill/study-note/SKILL.md       # 스킬 본체 (Claude가 읽는 규칙)
+├── dist/study-note.zip             # Claude 앱 업로드용 ZIP
+├── scripts/build.js                # content.html → PDF 빌드 (KaTeX + Playwright)
+├── examples/ch1-linear-regression/ # 예시 노트 (meta.json, content.html, map.json, output/)
+└── images/                         # README 이미지 (as-is / to-be / flow)
+```
 
 ---
 
